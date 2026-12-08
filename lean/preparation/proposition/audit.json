@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first compared offsets are 1 and 2. The offset 20000 belongs to the permitted domain.",
+      "clause": "positive-offsets",
+      "conclusion": "The biconditional is required at every admissible c.",
+      "definitions": "Lean quantifies over natural numbers and imposes 1 ≤ c. The shared d in the solution structure is instantiated with c and c+1.",
+      "dependencies": "Equation (11) fixes the positive starting offset and compares consecutive offsets.",
+      "hypotheses": "Both pairs obey the same type of complementary equation at their respective offsets.",
+      "nonvacuity": "The independently compiled construction supplies a solution at each nonnegative offset, in particular at c and c+1.",
+      "quantifiers": "Every positive integer c, with no upper bound, applies to the comparison of offsets c and c+1.",
+      "scope_and_credit": "Kimberling and Moses, section 4, printed page 9, equation (11).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value zero lies in neither range. The index zero belongs to both sequence domains.",
+      "clause": "complementary-enumerations",
+      "conclusion": "Each witness pair is a pair of complementary sequences on the entire source domain.",
+      "definitions": "StrictMono expresses strict increase. Positivity, disjointness and coverage express an ordered enumeration of the two parts of the positive integers.",
+      "dependencies": "Section 1 specifies the positive universe and increasing complement. The eight fields also agree with the fixed TrureTuring solution model.",
+      "hypotheses": "Each offset has its own pair with the full complementary range conditions.",
+      "nonvacuity": "At offset 2 the fixed block construction enumerates one A value and six B values in each block of seven consecutive positive integers.",
+      "quantifiers": "Each sequence has every natural index including zero. Disjointness applies to all pairs of indices and coverage to every positive integer.",
+      "scope_and_credit": "Kimberling and Moses, section 1, printed page 2, and the specification of the two solutions in equation (11).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the two B terms both equal 1, so A at offset d starts at d+2.",
+      "clause": "global-recurrence",
+      "conclusion": "Substituting offsets c and c+1 into the shared structure yields both equations in (11).",
+      "definitions": "The subscripts 2n and 4n refer to the second sequence of the same pair. The structure parameter c denotes the pair's offset d.",
+      "dependencies": "Equation (11) and the complement convention determine the recurrence and its initial condition.",
+      "hypotheses": "Each B sequence starts at 1 and the A sequence satisfies the corresponding recurrence.",
+      "nonvacuity": "The Lean construction checks the global equations for offsets 20000 and 20001, with first A values 20002 and 20003.",
+      "quantifiers": "The recurrence holds for every natural index of each solution, including indices above 5000.",
+      "scope_and_credit": "Kimberling and Moses, section 4, printed page 9, equation (11).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints belong to the extrema. The article reports a separate computation through 10000 at offset 2.",
+      "clause": "signed-finite-extrema",
+      "conclusion": "The minimum and maximum coincide exactly when all differences equal the difference at zero.",
+      "definitions": "Both sequence values are cast to integers before the next-offset value minus the current-offset value is formed.",
+      "dependencies": "Printed page 10 defines both extrema with N=5000. The elementary bound equivalence was independently compiled.",
+      "hypotheses": "The interval is finite and contains zero, so both extrema are attained and the difference at zero is available as a reference value.",
+      "nonvacuity": "At c=20000 the checked formula A at offset d is 6n+d+2 on this window for both offsets, so every difference is 1.",
+      "quantifiers": "The signed differences are compared at each natural index from zero through 5000.",
+      "scope_and_credit": "Kimberling and Moses, section 4, printed page 10, definitions preceding Examples 9 through 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The reverse implication represents constancy at c=2. Its full-index value follows from the fixed comparisons at offsets 0, 2 and 3.",
+      "clause": "uniqueness-question",
+      "conclusion": "The affirmative answer asserts equality of extrema exactly at c=2. The complete Lean disproof supplies c=20000 with equal extrema.",
+      "definitions": "Same-offset solutions are unique, so existence of pairs with constant difference expresses that the determined pairs have equal extrema.",
+      "dependencies": "The fixed Lean model's uniqueness and block construction, together with the local existence proof, justify the encoding and the separate c=2 calculation.",
+      "hypotheses": "Each witness pair satisfies all complementary, initial and recurrence conditions at its own offset.",
+      "nonvacuity": "The proof constructs both full pairs at c=20000, so the failing forward implication has a genuine witness.",
+      "quantifiers": "The biconditional holds separately for every permitted c. The existential variables denote the two full solution pairs.",
+      "scope_and_credit": "The authors pose the finite-window question after Example 11. The fixed TrureTuring Conjecture 14 dossier records the later written counterexample.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7e08de68cd929506bb198b1b5f1c3ca96b273abc96d1377d1025bb8691e65614",
+  "repository": "lean4human/L4H-20261208-204245-9264-KimberlingMosesExample11ConstantWindowOffset",
+  "reviewer_operation": "site-review-5vjzfcEy2Mm0XzC6iJUGZzHVBxc06fWfkdnE0WdDIuA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Sections 1 and 4 together determine the index and value domains, complementary ranges, initial value, recurrence, offset domain and inclusive finite extrema. The bilingual publication preserves these features and the existential solution formulation agrees with the paper through existence and uniqueness. The fixed upper index is 5000 in the printed definitions. The parenthetical check through 10000 concerns c=2. The independently compiled disproof establishes the negation of the frozen biconditional by constructing the two full sequences at consecutive offsets 20000 and 20001. The later dossier's all-index question quantifies over a different index range.",
+  "source_digest": "c1fd523f34535db92c870db70a7015129183ce853a2398f526034edd532980bf",
+  "target_id": "proposition"
+}

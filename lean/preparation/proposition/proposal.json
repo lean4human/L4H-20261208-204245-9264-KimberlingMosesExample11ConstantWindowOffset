@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $c$, let $(a,b)$ and $(a^*,b^*)$ be the complementary solutions for offsets $c$ and $c+1$.",
+      "id": "positive-offsets",
+      "lean_fragment": "∀ c : ℕ, 1 ≤ c →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At offset $d$, both sequences $A^{(d)}$ and $B^{(d)}$ are strictly increasing, indexed by $\\mathbb{N}_0=\\{0,1,2,\\ldots\\}$, and their ranges partition the positive integers.",
+      "id": "complementary-enumerations",
+      "lean_fragment": "a_mono : StrictMono a\n  b_mono : StrictMono b\n  a_pos : ∀ i, 0 < a i\n  b_pos : ∀ j, 0 < b j\n  disjoint : ∀ i j, a i ≠ b j\n  covers : ∀ x, 0 < x → (∃ i, a i = x) ∨ (∃ j, b j = x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "They satisfy $B^{(d)}_0=1$ and $A^{(d)}_n=B^{(d)}_{2n}+B^{(d)}_{4n}+d$ for every $n\\in\\mathbb{N}_0$.",
+      "id": "global-recurrence",
+      "lean_fragment": "b_zero : b 0 = 1\n  equation : ∀ n, a n = b (2 * n) + b (4 * n) + c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "m(c)=\\min_{0\\le n\\le 5000}(a^*_n-a_n), \\qquad\nM(c)=\\max_{0\\le n\\le 5000}(a^*_n-a_n).",
+      "id": "signed-finite-extrema",
+      "lean_fragment": "∀ n : ℕ, n ≤ 5000 → (aNext n : ℤ) - (a n : ℤ) = (aNext 0 : ℤ) - (a 0 : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $2$ the only value of $c$ for which $m(c)=M(c)$?",
+      "id": "uniqueness-question",
+      "lean_fragment": "      kimberlingMosesConstantWindow a aNext) ↔ c = 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d25658fad12f67147f06beaf77357e56de852dab",
+  "reading": {
+    "en": {
+      "contribution": "The question tests whether constancy on the inclusive interval from 0 to 5000 characterizes offset 2 among all positive offsets.",
+      "credit": "Clark Kimberling and Peter J. C. Moses posed the question in Journal of Integer Sequences 24 (2021), Article 21.3.3, after Example 11. The fixed TrureTuring Conjecture 14 dossier records the later finite-window counterexample.",
+      "motivation": "Kimberling and Moses compare consecutive offsets in a complementary recurrence and ask when the minimum and maximum signed differences agree on the printed window.",
+      "statement": "For each positive integer $c$, let $(a,b)$ and $(a^*,b^*)$ be the complementary solutions for offsets $c$ and $c+1$. Define\n$$\nm(c)=\\min_{0\\le n\\le 5000}(a^*_n-a_n), \\qquad\nM(c)=\\max_{0\\le n\\le 5000}(a^*_n-a_n).\n$$\nIs $2$ the only value of $c$ for which $m(c)=M(c)$?",
+      "title": "Kimberling–Moses Example 11 on the unique offset with constant difference on indices 0 through 5000"
+    },
+    "zh": {
+      "contribution": "题目问在包含端点的 0 至 5000 窗口内，恒差能否在所有正偏移中刻画偏移 2。",
+      "credit": "Clark Kimberling 与 Peter J. C. Moses 于 2021 年在《Journal of Integer Sequences》第 24 卷文章 21.3.3 的例 11 后提出此问。固定版本的 TrureTuring 猜想 14 档案记录了后续有限窗口反例。",
+      "motivation": "Kimberling 与 Moses 比较互补递推的相邻偏移，研究印刷窗口内有符号差的最小值何时等于最大值。",
+      "statement": "对每个正整数 $c$，设 $(a,b)$ 和 $(a^*,b^*)$ 分别为偏移 $c$ 和 $c+1$ 的互补解。定义\n$$\nm(c)=\\min_{0\\le n\\le 5000}(a^*_n-a_n), \\qquad\nM(c)=\\max_{0\\le n\\le 5000}(a^*_n-a_n).\n$$\n使 $m(c)=M(c)$ 成立的 $c$ 是否只有 $2$？",
+      "title": "Kimberling–Moses 例 11 中使第 0 至 5000 项差恒定的偏移是否唯一"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-204245-9264-KimberlingMosesExample11ConstantWindowOffset",
+  "review_scope": {
+    "boundary_cases": "The recurrence holds at zero and at indices above the window. The extrema include indexes 0 and 5000. The offset 20000 exceeds 2 and still satisfies the offset hypothesis.",
+    "correspondence": {
+      "conclusion": "The affirmative answer equates equality of finite extrema with c=2.",
+      "correspondence": "The same-offset uniqueness and existence checks identify the existential witnesses with the determined solutions. On the nonempty finite window all signed differences agree exactly when the extrema agree.",
+      "definitions": "Zero-indexed increasing pairs enumerate a partition of the positive integers. The window predicate compares the signed differences to their value at zero.",
+      "hypotheses": "The compared offsets are c and c+1 for all positive c. Each pair satisfies the initial value and the recurrence globally.",
+      "reviewer": "site-review-5vjzfcEy2Mm0XzC6iJUGZzHVBxc06fWfkdnE0WdDIuA",
+      "scope": "The full printed Example 11 question on indices 0 through 5000 and every positive offset.",
+      "source_statement": "Kimberling and Moses, Complementary Equations with Advanced Subscripts, section 4, printed pages 9 and 10, equation (11), definitions of m(c) and M(c), and the question following Example 11."
+    },
+    "dependencies": "Section 1 defines complementarity and (11) supplies the recurrence. Fixed TrureTuring theorems give same-offset uniqueness and the related all-index calculation at c=2. The local Lean construction supplies existence at arbitrary offsets.",
+    "domains": "Offsets are positive integers, sequence indices are natural numbers from zero, sequence values are positive integers, and differences are integers.",
+    "nonvacuity": "Both sequence pairs are constructed for offsets 20000 and 20001, with signed difference 1 for every index in the window.",
+    "preparer": "site-publication-d25658fad12f67147f06beaf77357e56de852dab",
+    "reviewer": "site-review-5vjzfcEy2Mm0XzC6iJUGZzHVBxc06fWfkdnE0WdDIuA",
+    "source_sha256": "c1fd523f34535db92c870db70a7015129183ce853a2398f526034edd532980bf",
+    "target_digest": "5734201133ff48cff26f49cf26b98f49b2b8da019150e65fe976ba6776a14e42"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling",
+      "Peter J. C. Moses"
+    ],
+    "locator": "§4, printed and PDF pp. 9–10, equation (11), definitions of m(c) and M(c), and the question immediately following Example 11.",
+    "path": "README.md",
+    "prior_credit": "Kimberling and Moses report a check through index 10000 at c = 2. The pinned TrureTuring dossier records the written finite-window counterexample c = 20000. Its separate all-index calculation at c = 2 follows from the pinned Lean declarations KimberlingMosesOffsets.conjecture14 and KimberlingMosesOffsets.conjecture15.",
+    "revision": "d25658fad12f67147f06beaf77357e56de852dab",
+    "sha256": "c1fd523f34535db92c870db70a7015129183ce853a2398f526034edd532980bf"
+  },
+  "source_digest": "c1fd523f34535db92c870db70a7015129183ce853a2398f526034edd532980bf",
+  "sources": {
+    "README.md": {
+      "sha256": "c1fd523f34535db92c870db70a7015129183ce853a2398f526034edd532980bf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Order.Monotone.Basic\n\n/-- A zero-indexed complementary solution of the offset equation. -/\nstructure KimberlingMosesWindowSolution (c : ℕ) (a b : ℕ → ℕ) : Prop where\n  a_mono : StrictMono a\n  b_mono : StrictMono b\n  a_pos : ∀ i, 0 < a i\n  b_pos : ∀ j, 0 < b j\n  disjoint : ∀ i j, a i ≠ b j\n  covers : ∀ x, 0 < x → (∃ i, a i = x) ∨ (∃ j, b j = x)\n  b_zero : b 0 = 1\n  equation : ∀ n, a n = b (2 * n) + b (4 * n) + c\n\n/-- Constancy of the signed difference in (11) on the inclusive printed window. -/\ndef kimberlingMosesConstantWindow (a aNext : ℕ → ℕ) : Prop :=\n  ∀ n : ℕ, n ≤ 5000 → (aNext n : ℤ) - (a n : ℤ) = (aNext 0 : ℤ) - (a 0 : ℤ)\n\n/-- Kimberling–Moses, §4 pp. 9–10, the question following Example 11. -/\ndef wishpool_target_prop : Prop :=\n  ∀ c : ℕ, 1 ≤ c →\n    ((∃ a b aNext bNext : ℕ → ℕ,\n      KimberlingMosesWindowSolution c a b ∧\n      KimberlingMosesWindowSolution (c + 1) aNext bNext ∧\n      kimberlingMosesConstantWindow a aNext) ↔ c = 2)\n",
+    "state": "preparing",
+    "target_digest": "5734201133ff48cff26f49cf26b98f49b2b8da019150e65fe976ba6776a14e42"
+  },
+  "target_id": "proposition"
+}
