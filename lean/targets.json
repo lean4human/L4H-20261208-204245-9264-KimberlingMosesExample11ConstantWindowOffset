@@ -9,5 +9,34 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-204245-9264-KimberlingMosesExample11ConstantWindowOffset",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $c$, let $(a,b)$ and $(a^*,b^*)$ be the complementary solutions for offsets $c$ and $c+1$. Define\n$$\nm(c)=\\min_{0\\le n\\le 5000}(a^*_n-a_n), \\qquad\nM(c)=\\max_{0\\le n\\le 5000}(a^*_n-a_n).\n$$\nIs $2$ the only value of $c$ for which $m(c)=M(c)$?",
+          "title": "Kimberling–Moses Example 11 on the unique offset with constant difference on indices 0 through 5000",
+          "value": "The question asks whether agreement of the two extrema over a fixed finite sample distinguishes one offset among all positive offsets in an advanced-subscript complementary recurrence."
+        },
+        "zh": {
+          "statement": "对每个正整数 $c$，设 $(a,b)$ 和 $(a^*,b^*)$ 分别为偏移 $c$ 和 $c+1$ 的互补解。定义\n$$\nm(c)=\\min_{0\\le n\\le 5000}(a^*_n-a_n), \\qquad\nM(c)=\\max_{0\\le n\\le 5000}(a^*_n-a_n).\n$$\n使 $m(c)=M(c)$ 成立的 $c$ 是否只有 $2$？",
+          "title": "Kimberling–Moses 例 11 中使第 0 至 5000 项差恒定的偏移是否唯一",
+          "value": "本题考察在带超前下标的互补递推中，固定有限窗口上的最小差与最大差相等，能否在所有正偏移中刻画唯一的偏移。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling",
+          "Peter J. C. Moses"
+        ],
+        "locator": "§4, printed and PDF pp. 9–10, equation (11), definitions of m(c) and M(c), and the question immediately following Example 11.",
+        "path": "README.md",
+        "prior_credit": "Kimberling and Moses report a check through index 10000 at c = 2. The pinned TrureTuring dossier records the written finite-window counterexample c = 20000. Its separate all-index calculation at c = 2 follows from the pinned Lean declarations KimberlingMosesOffsets.conjecture14 and KimberlingMosesOffsets.conjecture15.",
+        "revision": "d25658fad12f67147f06beaf77357e56de852dab",
+        "sha256": "c1fd523f34535db92c870db70a7015129183ce853a2398f526034edd532980bf"
+      },
+      "state": "preparing",
+      "target_digest": "5734201133ff48cff26f49cf26b98f49b2b8da019150e65fe976ba6776a14e42"
+    }
+  }
 }
