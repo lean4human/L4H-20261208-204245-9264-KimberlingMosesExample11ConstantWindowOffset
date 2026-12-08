@@ -24,6 +24,30 @@
           "value": "本题考察在带超前下标的互补递推中，固定有限窗口上的最小差与最大差相等，能否在所有正偏移中刻画唯一的偏移。"
         }
       },
+      "review": {
+        "boundary_cases": "The recurrence holds at zero and at indices above the window. The extrema include indexes 0 and 5000. The offset 20000 exceeds 2 and still satisfies the offset hypothesis.",
+        "correspondence": {
+          "conclusion": "The affirmative answer equates equality of finite extrema with c=2.",
+          "correspondence": "The same-offset uniqueness and existence checks identify the existential witnesses with the determined solutions. On the nonempty finite window all signed differences agree exactly when the extrema agree.",
+          "definitions": "Zero-indexed increasing pairs enumerate a partition of the positive integers. The window predicate compares the signed differences to their value at zero.",
+          "hypotheses": "The compared offsets are c and c+1 for all positive c. Each pair satisfies the initial value and the recurrence globally.",
+          "reviewer": "site-review-5vjzfcEy2Mm0XzC6iJUGZzHVBxc06fWfkdnE0WdDIuA",
+          "scope": "The full printed Example 11 question on indices 0 through 5000 and every positive offset.",
+          "source_statement": "Kimberling and Moses, Complementary Equations with Advanced Subscripts, section 4, printed pages 9 and 10, equation (11), definitions of m(c) and M(c), and the question following Example 11."
+        },
+        "dependencies": "Section 1 defines complementarity and (11) supplies the recurrence. Fixed TrureTuring theorems give same-offset uniqueness and the related all-index calculation at c=2. The local Lean construction supplies existence at arbitrary offsets.",
+        "domains": "Offsets are positive integers, sequence indices are natural numbers from zero, sequence values are positive integers, and differences are integers.",
+        "evidence": {
+          "audit_sha256": "0e6e4aa9e12c90825768cdbb320eb55f3f7c62703813ae0492ad4d8efcd99f9c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7e08de68cd929506bb198b1b5f1c3ca96b273abc96d1377d1025bb8691e65614"
+        },
+        "nonvacuity": "Both sequence pairs are constructed for offsets 20000 and 20001, with signed difference 1 for every index in the window.",
+        "preparer": "site-publication-d25658fad12f67147f06beaf77357e56de852dab",
+        "reviewer": "site-review-5vjzfcEy2Mm0XzC6iJUGZzHVBxc06fWfkdnE0WdDIuA",
+        "source_sha256": "c1fd523f34535db92c870db70a7015129183ce853a2398f526034edd532980bf",
+        "target_digest": "5734201133ff48cff26f49cf26b98f49b2b8da019150e65fe976ba6776a14e42"
+      },
       "source": {
         "authors": [
           "Clark Kimberling",
@@ -35,7 +59,7 @@
         "revision": "d25658fad12f67147f06beaf77357e56de852dab",
         "sha256": "c1fd523f34535db92c870db70a7015129183ce853a2398f526034edd532980bf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5734201133ff48cff26f49cf26b98f49b2b8da019150e65fe976ba6776a14e42"
     }
   }
